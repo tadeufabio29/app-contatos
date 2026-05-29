@@ -10,7 +10,12 @@ export default function App() {
   useEffect(() => {
     fetch('https://jsonplaceholder.typicode.com/users')
       .then(resposta => resposta.json())
-      .then(dados => setContatos(dados));
+      .then(async (dados) => {
+        setContatos(dados);
+        for (const contato of dados) {
+          await adicionarContato(contato.name, contato.email);
+        }
+      });
   }, []);
 
   async function salvar() {
