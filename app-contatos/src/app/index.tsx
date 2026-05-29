@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet, Alert } 
 import { adicionarContato } from '../services/contatosService';
 
 export default function App() {
-  const [contatos, setContatos] = useState([]);
+  const [contatos, setContatos] = useState<any[]>([]);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
 
@@ -19,6 +19,7 @@ export default function App() {
       return;
     }
     await adicionarContato(nome, email);
+    setContatos(atual => [...atual, { id: Date.now(), name: nome, email: email }]);
     Alert.alert('✅ Sucesso', 'Contato salvo com sucesso!');
     setNome('');
     setEmail('');
@@ -56,8 +57,8 @@ export default function App() {
       <Text style={estilos.sectionTitulo}>Lista de Contatos</Text>
       <FlatList
         data={contatos}
-        keyExtractor={item => item.id.toString()}
-        renderItem={({ item }) => (
+        keyExtractor={(item: any) => item.id.toString()}
+        renderItem={({ item }: { item: any }) => (
           <View style={estilos.card}>
             <View style={estilos.avatar}>
               <Text style={estilos.avatarTexto}>{item.name.charAt(0)}</Text>
